@@ -85,7 +85,7 @@ jobs:
 
         # docker login and build and push docker image to dockerhub
       - name: Docker Login
-        uses: docker/login-action@v5
+        uses: docker/login-action@v3
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
