@@ -49,6 +49,53 @@ jobs:
           context: ./frontend
           push: true
           tags: ${{ vars.DOCKER_USERNAME }}/devboard-frontend:latest
+  
+  backend:
+    # this will run for github runner 
+    runs-on: ubuntu-latest
+    steps:
+      # code clone in github runner
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # to run linter and test we need to install nodejs and npm 
+      - name: Set up Node.js
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.20'
+          cache: 'go'
+          cache-dependency-path: backend/go.sum
+
+      - name: Install dependencies
+        working-directory: backend # this is the path to run the command
+        run: go mod tidy
+
+        # run linter and test
+      - name: backend `lint
+        working-directory: backend 
+        run: go vet .
+
+      - name: formatter
+        working-directory: backend 
+        run: go fmt
+
+      - name: Run backend tests
+        working-directory: backend # this is the path to run the command
+        run: go test .
+
+        # docker login and build and push docker image to dockerhub
+      - name: Docker Login
+        uses: docker/login-action@v5
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build and push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          push: true
+          tags: ${{ vars.DOCKER_USERNAME }}/devboard-backend:latest
      
      
       
