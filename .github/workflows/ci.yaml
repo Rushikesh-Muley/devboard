@@ -43,13 +43,12 @@ jobs:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
-      - name: Build Docker Image
-        run: |
-          docker build -t ${{ vars.DOCKER_USERNAME }}/frontend:v1.2 .
-
-      - name: Push Docker Image
-        run: |
-          docker push ${{ vars.DOCKER_USERNAME }}/frontend:v1.2
+      - name: Build and push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          push: true
+          tags: ${{ vars.DOCKER_USERNAME }}/devboard-frontend:latest
      
      
       
