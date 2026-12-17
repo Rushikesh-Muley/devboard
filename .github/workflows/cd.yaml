@@ -1,0 +1,30 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types:
+      - completed
+    Branches:
+      - advanced
+
+jobs:
+    deploy:
+      runs-on: self-hosted
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v7   
+
+        - name: copy env example
+          run: cp .env.example .env      
+
+        - name: Docker Login
+          uses: docker/login-action@v3
+          with:
+            username: ${{ vars.DOCKER_USERNAME }}
+            password: ${{ secrets.DOCKER_TOKEN }}
+
+        - name: Deploy with Docker Compose
+          run: |
+            docker-compose pull
+            docker-compose up -d  
