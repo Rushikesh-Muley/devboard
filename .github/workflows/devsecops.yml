@@ -1,0 +1,18 @@
+# goal - run end to end devsecops pipeline for the application
+
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - master
+
+jobs: 
+
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+
+  secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yml
+
+    
