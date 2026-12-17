@@ -6,7 +6,7 @@ on:
       - master
 
 jobs:
-  matrix:
+  matrix-on-node-go:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -30,9 +30,15 @@ jobs:
         working-directory: frontend
         run: npm install --legacy-peer-deps
 
+      - name: frontend `lint
+        working-directory: frontend 
+        run: npm run lint
+
       - name: Run frontend tests
         working-directory: frontend
         run: npm run test
+
+      
 
       # go setup for backend
       - name: Set up Go
@@ -42,6 +48,26 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
 
+      - name: Install dependencies
+        working-directory: backend # this is the path to run the command
+        run: go mod tidy
+
+        # run linter and test
+      - name: backend `lint
+        working-directory: backend 
+        run: go vet
+
+      - name: formatter
+        working-directory: backend 
+        run: go fmt
+
       - name: Run backend tests
         working-directory: backend
         run: go test ./...
+
+  call-CI-forkflow:
+    needs: matrix-on-node-go
+    uses: ./.github/workflows/ci.yaml
+    secrets: inherit
+
+    
