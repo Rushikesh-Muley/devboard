@@ -10,6 +10,7 @@ on:
 
 jobs:
     deploy:
+      if: ${{ github.event.workflow_run.conclusion == 'success' }}
       runs-on: self-hosted
       steps:
         - name: Checkout code
@@ -26,5 +27,5 @@ jobs:
 
         - name: Deploy with Docker Compose
           run: |
-            docker-compose pull
-            docker-compose up -d  
+            docker compose pull
+            docker compose up -d  
