@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 18]
-        go: [1.26.0, 1.25.0]
+        node: [20]
+        go: [1.26.0]
       fail-fast: false
 
     steps:
