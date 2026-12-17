@@ -8,16 +8,18 @@ on:
   #   branches:
   #     - master
 
-   workflow_run:
-    workflows: ["Matrix Workflow"]
-    types:
-      - completed
-    Branches:
-      - master
+  #  workflow_run:
+  #   workflows: ["Matrix Workflow"]
+  #   types:
+  #     - completed
+  #   Branches:
+  #     - master
+
+    workflow_call:
 
 jobs:
   
-  frontend:
+  docker-build-and-push:
     # this will run for github runner 
     runs-on: ubuntu-latest
     strategy:
@@ -42,6 +44,12 @@ jobs:
           context: ./${{ matrix.which-end }}
           push: true
           tags: ${{ vars.DOCKER_USERNAME }}/devboard-${{ matrix.which-end }}:latest
+
+  call-CD-workflow:
+    needs: docker-build-and-push
+    uses: ./.github/workflows/cd.yaml
+    secrets: inherit
+
   
  
      

@@ -65,9 +65,9 @@ jobs:
         working-directory: backend
         run: go test ./...
 
-  # call-CI-forkflow:
-  #   needs: matrix-on-node-go
-  #   uses: ./.github/workflows/ci.yaml
-  #   secrets: inherit
+  call-CI-forkflow:
+    needs: matrix-on-node-go
+    uses: ./.github/workflows/ci.yaml
+    secrets: inherit
 
     
