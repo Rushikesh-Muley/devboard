@@ -45,10 +45,10 @@ jobs:
           push: true
           tags: ${{ vars.DOCKER_USERNAME }}/devboard-${{ matrix.which-end }}:latest
 
-  call-CD-workflow:
-    needs: docker-build-and-push
-    uses: ./.github/workflows/cd.yaml
-    secrets: inherit
+  # call-CD-workflow:
+  #   needs: docker-build-and-push
+  #   uses: ./.github/workflows/cd.yaml
+  #   secrets: inherit
 
   
  
