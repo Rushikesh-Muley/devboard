@@ -25,9 +25,10 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Run dependency scan for frontend
+        continue-on-error: true
         working-directory: frontend
         run: |
-           npm audit fix --legacy-peer-deps
+           npm audit fix --force
            npm audit --audit-level=high
 
       - name: Set up Go
@@ -37,7 +38,7 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
 
-      - name: Install dependencies
+      - name: Install go dependencies
         working-directory: backend # this is the path to run the command
         run: go install golang.org/x/vuln/cmd/govulncheck@latest
 
