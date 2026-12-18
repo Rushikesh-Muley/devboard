@@ -34,7 +34,7 @@ jobs:
 
       - name: upload frontend dependency scan report
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: frontend-dependency-scan-report
           path: frontend/node-dependency-report.txt
@@ -59,10 +59,9 @@ jobs:
 
       - name: upload backend dependency scan report
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: backend-dependency-scan-report
           path: backend/go-dependency-report.txt
           retension-days: 5
 
-          
