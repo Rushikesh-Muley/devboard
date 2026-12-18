@@ -26,7 +26,9 @@ jobs:
 
       - name: Run dependency scan for frontend
         working-directory: frontend
-        run: npm audit --audit-level=high
+        run: |
+          npm install fix
+          npm audit --audit-level=high
 
       - name: Set up Go
         uses: actions/setup-go@v6
